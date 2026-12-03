@@ -14,13 +14,14 @@
   <meta property="og:title" content="Vedara - Luxury Villas, Yachts and Concierge in Ibiza">
   <meta property="og:description" content="Private luxury villas, yacht charters and VIP concierge in Ibiza.">
   <meta property="og:url" content="https://www.vedara.eu/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800&q=85">
+  <meta property="og:image" content="https://www.vedara.eu/assets/catalog/can-goi.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vedara - Luxury Villas, Yachts and Concierge in Ibiza">
   <meta name="twitter:description" content="Private luxury villas, yacht charters and VIP concierge in Ibiza.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800&q=85">
+  <meta name="twitter:image" content="https://www.vedara.eu/assets/catalog/can-goi.jpg">
   <title>Vedara — Luxury Ibiza</title>
+  <link rel="preload" as="image" href="/assets/catalog/can-goi.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -460,7 +461,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, rgba(13, 13, 13, .75) 0%, rgba(13, 13, 13, .2) 50%, rgba(13, 13, 13, .6) 100%), url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800&q=85') center/cover no-repeat;
+      background: linear-gradient(105deg, rgba(13, 13, 13, .75) 0%, rgba(13, 13, 13, .2) 50%, rgba(13, 13, 13, .6) 100%), url('/assets/catalog/can-goi.jpg') center/cover no-repeat;
       animation: heroZoom 18s ease-in-out infinite alternate;
     }
 
@@ -2113,6 +2114,32 @@
       object-fit: cover;
     }
 
+    .collection-image, .result-image {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      color: inherit;
+      align-self: start;
+    }
+
+    .collection-image { margin-bottom: 24px; }
+    .collection-image img { margin-bottom: 0; transition: transform .4s; }
+    .collection-image:hover img, .result-image:hover img { transform: scale(1.03); }
+    .product-image-label {
+      position: absolute;
+      inset-inline-end: 12px;
+      bottom: 12px;
+      padding: 9px 12px;
+      background: var(--c-bg);
+      color: var(--c-sand);
+      font: 400 9px var(--f-ui);
+      letter-spacing: .08em;
+    }
+
+    .collection-card h3 a, .result-name a { color: inherit; }
+    .collection-card h3 a:hover, .result-name a:hover { color: var(--c-gold); }
+    .feat-images[href] { color: inherit; }
+
     /* ── RESPONSIVE ─────────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
 
@@ -3016,25 +3043,25 @@
         what we wouldn't use ourselves.</p>
     </div>
     <div class="mag-grid">
-      <div class="mag-item">
+      <a class="mag-item" data-detail-slug="villa-valeria" href="/experiencias/villa-valeria?lang=en">
         <div class="mag-bg"
-          style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=85')"></div>
+          style="background-image:url('/assets/catalog/villa-valeria.jpg')"></div>
         <div class="mag-overlay"></div>
         <div class="mag-info">
-          <div class="mag-cat" data-i18n="m1c">Villas · North Ibiza</div>
-          <div class="mag-name" data-i18n="m1n">Villa Salinas<br>Estate</div>
+          <div class="mag-cat" data-i18n="m1c">Villas · Cap Martinet</div>
+          <div class="mag-name" data-i18n="m1n">Villa Valeria</div>
         </div>
-      </div>
-      <div class="mag-item">
+      </a>
+      <a class="mag-item" data-detail-slug="cnm-43" href="/experiencias/cnm-43?lang=en">
         <div class="mag-bg"
-          style="background-image:url('https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600&q=80')"></div>
+          style="background-image:url('/assets/catalog/cnm-43.jpg')"></div>
         <div class="mag-overlay"></div>
         <div class="mag-info">
           <div class="mag-cat" data-i18n="m2c">Yachts · Charter</div>
-          <div class="mag-name" data-i18n="m2n">Sunseeker 75</div>
+          <div class="mag-name" data-i18n="m2n">CNM Continental GT 43</div>
         </div>
-      </div>
-      <div class="mag-item">
+      </a>
+      <a class="mag-item" data-detail-slug="concierge-chef" href="/experiencias/concierge-chef?lang=en">
         <div class="mag-bg"
           style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80')"></div>
         <div class="mag-overlay"></div>
@@ -3042,16 +3069,16 @@
           <div class="mag-cat" data-i18n="m3c">Dining · Private</div>
           <div class="mag-name" data-i18n="m3n">Chef Experience</div>
         </div>
-      </div>
-      <div class="mag-item">
+      </a>
+      <a class="mag-item" data-detail-slug="watersport1" href="/experiencias/watersport1?lang=en">
         <div class="mag-bg"
           style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80')"></div>
         <div class="mag-overlay"></div>
         <div class="mag-info">
           <div class="mag-cat" data-i18n="m4c">Water Sports</div>
-          <div class="mag-name" data-i18n="m4n">Jet Ski &amp; More</div>
+          <div class="mag-name" data-i18n="m4n">Jet Ski Experience</div>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -3470,6 +3497,7 @@
     const COLLECTION_UI = {
       en: {
         s1v: 'Your own place on the island', s2v: 'Days to remember at sea',
+        m1c: 'Villas · Cap Martinet', m1n: 'Villa Valeria', m2n: 'CNM Continental GT 43', m4n: 'Jet Ski Experience',
         memory_title: 'Can you imagine the memorable<br>moments you could create here?',
         memory_body: 'Long lunches, unhurried mornings, one more sunset together. Find your place on the island.',
         sea_title: 'Days at sea.<br>Memories that stay.',
@@ -3477,12 +3505,13 @@
         map_note: 'Approximate areas only, not private addresses. Availability and capacity to be confirmed on request.',
         approximate: 'Approximate area', pending: 'Area to be confirmed', port: 'Approximate home port area',
         guests: 'guests', bedrooms: 'bedrooms', capacity_pending: 'Capacity on request',
-        enquire: 'Request information', on_request: 'Availability on request',
+        enquire: 'Request information', on_request: 'Availability on request', view: 'View details',
         load_error: 'We could not load the collection. Please contact hello@vedara.eu.',
         v_label: 'Our villa collection'
       },
       es: {
         s1v: 'Tu lugar en la isla', s2v: 'Días para recordar en el mar',
+        m1c: 'Villas · Cap Martinet', m1n: 'Villa Valeria', m2n: 'CNM Continental GT 43', m4n: 'Experiencia de moto de agua',
         memory_title: '¿Te imaginas los momentos memorables<br>que puedes crear aquí?',
         memory_body: 'Sobremesas largas, mañanas sin prisa, un atardecer más juntos. Encuentra tu lugar en la isla.',
         sea_title: 'Días en el mar.<br>Recuerdos que se quedan.',
@@ -3490,12 +3519,13 @@
         map_note: 'Solo zonas aproximadas, nunca direcciones privadas. Disponibilidad y capacidad sujetas a confirmación.',
         approximate: 'Zona aproximada', pending: 'Zona por confirmar', port: 'Zona aproximada del puerto base',
         guests: 'huéspedes', bedrooms: 'habitaciones', capacity_pending: 'Capacidad a consultar',
-        enquire: 'Solicitar información', on_request: 'Disponibilidad a consultar',
+        enquire: 'Solicitar información', on_request: 'Disponibilidad a consultar', view: 'Ver ficha',
         load_error: 'No pudimos cargar la colección. Escríbenos a hello@vedara.eu.',
         v_label: 'Nuestra colección de villas'
       },
       ar: {
         s1v: 'مكانك الخاص على الجزيرة', s2v: 'أيام لا تُنسى في البحر',
+        m1c: 'فيلات · كاب مارتينيت', m1n: 'Villa Valeria', m2n: 'CNM Continental GT 43', m4n: 'تجربة جت سكي',
         memory_title: 'هل تتخيل اللحظات التي لا تُنسى<br>التي يمكنك صنعها هنا؟',
         memory_body: 'وجبات طويلة وصباحات هادئة وغروب آخر معًا. اعثر على مكانك على الجزيرة.',
         sea_title: 'أيام في البحر.<br>وذكريات تبقى.',
@@ -3503,7 +3533,7 @@
         map_note: 'مناطق تقريبية فقط، وليست عناوين خاصة. التوافر والسعة يخضعان للتأكيد عند الطلب.',
         approximate: 'منطقة تقريبية', pending: 'المنطقة بانتظار التأكيد', port: 'منطقة الميناء التقريبية',
         guests: 'ضيوف', bedrooms: 'غرف نوم', capacity_pending: 'السعة عند الاستفسار',
-        enquire: 'طلب معلومات', on_request: 'التوافر عند الطلب',
+        enquire: 'طلب معلومات', on_request: 'التوافر عند الطلب', view: 'عرض التفاصيل',
         load_error: 'تعذر تحميل المجموعة. تواصل معنا عبر hello@vedara.eu.',
         v_label: 'مجموعة الفيلات'
       }
@@ -3625,6 +3655,7 @@
       );
       if (typeof refreshSearchLanguage === 'function') refreshSearchLanguage();
       renderCollections();
+      updateProductImageLinks();
     }
 
     /* ── NAV SCROLL ──────────────────────────────────────── */
@@ -3722,6 +3753,31 @@
       };
     }
 
+    function productHref(slug) {
+      const lang = document.documentElement.lang || 'en';
+      return `/experiencias/${encodeURIComponent(slug)}?lang=${encodeURIComponent(lang)}`;
+    }
+
+    function updateProductImageLinks() {
+      document.querySelectorAll('[data-detail-slug]').forEach(link => {
+        link.href = productHref(link.dataset.detailSlug);
+      });
+      document.querySelectorAll('.featured').forEach(section => {
+        const request = section.querySelector('[data-product-slug]');
+        const images = section.querySelector('.feat-images');
+        if (!request || !images) return;
+        let link = images;
+        if (images.tagName !== 'A') {
+          link = document.createElement('a');
+          link.className = images.className;
+          while (images.firstChild) link.appendChild(images.firstChild);
+          images.replaceWith(link);
+        }
+        link.href = productHref(request.dataset.productSlug);
+        link.setAttribute('aria-label', `${collectionCopy().view}: ${section.querySelector('h2')?.textContent || ''}`);
+      });
+    }
+
     function createListingCard(row, compact = false) {
       const copy = collectionCopy();
       const text = listingText(row);
@@ -3732,9 +3788,16 @@
       image.alt = row.title;
       image.loading = 'lazy';
       image.decoding = 'async';
-      const imageWrap = document.createElement('div');
+      const imageWrap = document.createElement('a');
       imageWrap.className = compact ? 'result-image' : 'collection-image';
+      imageWrap.href = productHref(row.slug);
+      imageWrap.setAttribute('aria-label', `${copy.view}: ${row.title}`);
+      imageWrap.addEventListener('click', event => event.stopPropagation());
       imageWrap.appendChild(image);
+      const imageLabel = document.createElement('span');
+      imageLabel.className = 'product-image-label';
+      imageLabel.textContent = copy.view;
+      imageWrap.appendChild(imageLabel);
       card.appendChild(imageWrap);
       const body = document.createElement('div');
       const addText = (tag, className, value) => {
@@ -3742,8 +3805,14 @@
         el.className = className;
         el.textContent = value;
         body.appendChild(el);
+        return el;
       };
-      addText('h3', compact ? 'result-name' : '', row.title);
+      const title = addText('h3', compact ? 'result-name' : '', '');
+      const titleLink = document.createElement('a');
+      titleLink.href = productHref(row.slug);
+      titleLink.textContent = row.title;
+      titleLink.addEventListener('click', event => event.stopPropagation());
+      title.appendChild(titleLink);
       addText('p', compact ? 'result-meta' : 'collection-meta', text.location);
       addText('p', compact ? 'result-meta' : 'collection-meta', text.meta);
       if (text.summary) addText('p', 'collection-summary', text.summary);
@@ -4002,7 +4071,13 @@
     }
 
     applyCarLang(document.documentElement.lang || 'en');
-    applyLang(document.documentElement.lang || 'en');
+    const initialParams = new URLSearchParams(location.search);
+    const initialProduct = initialParams.get('product');
+    if (initialProduct && initialProduct.length <= 100 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(initialProduct)) {
+      setRequestedProduct(initialProduct);
+    }
+    const initialLang = initialParams.get('lang');
+    applyLang(Object.hasOwn(COLLECTION_UI, initialLang) ? initialLang : document.documentElement.lang || 'en');
     loadCollections();
     initSearchExperience();
 

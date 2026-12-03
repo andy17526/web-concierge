@@ -19,9 +19,11 @@ function startServer() {
       };
       return handler({ method: req.method, query: Object.fromEntries(url.searchParams), body: {} }, wrapped);
     }
-    const relative = url.pathname === '/' ? 'web.html' : decodeURIComponent(url.pathname.slice(1));
+    const relative = url.pathname === '/' ? 'web.html'
+      : /^\/experiencias\/[^/]+\/?$/.test(url.pathname) ? 'producto.html'
+      : decodeURIComponent(url.pathname.slice(1));
     const filename = path.resolve(root, relative);
-    if (!filename.startsWith(`${root}${path.sep}`) || (!relative.startsWith('assets/') && relative !== 'web.html')) {
+    if (!filename.startsWith(`${root}${path.sep}`) || (!relative.startsWith('assets/') && !['web.html', 'producto.html'].includes(relative))) {
       res.statusCode = 404;
       return res.end('Not found');
     }
@@ -29,7 +31,7 @@ function startServer() {
       res.statusCode = 404;
       return res.end('Not found');
     }
-    const types = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg' };
+    const types = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.css': 'text/css', '.js': 'application/javascript' };
     res.setHeader('Content-Type', types[path.extname(filename)] || 'application/octet-stream');
     fs.createReadStream(filename).pipe(res);
   });

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D0D0D">
+  <meta name="description" content="Discover this VEDARA experience in Ibiza. Details and availability confirmed personally.">
+  <title>Experience · VEDARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/product.css">
+  <script src="/assets/product.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#productMain" data-detail="skip">Skip to main content</a>
+  <header class="product-header">
+    <a class="brand" id="brandLink" href="/">VEDARA<small>IBIZA</small></a>
+    <nav class="language-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="es" aria-label="Español">ES</button>
+      <button type="button" data-lang="ar" aria-label="العربية">عر</button>
+    </nav>
+  </header>
+  <main id="productMain" tabindex="-1">
+    <div class="page-top">
+      <a class="back-link" id="backLink" href="/"><span class="back-arrow" aria-hidden="true">←</span> <span data-detail="back">Back to the collection</span></a>
+      <span class="page-signature">IBIZA · VEDARA</span>
+    </div>
+    <p class="page-status" id="pageStatus" role="status" data-detail="loading">Loading your experience…</p>
+    <section class="error-state" id="errorState" hidden aria-labelledby="errorTitle">
+      <p class="eyebrow">VEDARA</p>
+      <h1 id="errorTitle"></h1>
+      <p id="errorMessage"></p>
+      <button class="button button-outline" id="retryButton" type="button" data-detail="retry">Try again</button>
+    </section>
+    <article id="product" hidden aria-labelledby="productTitle">
+      <section class="product-hero">
+        <figure class="product-photograph">
+          <img id="productImage" alt="" fetchpriority="high">
+          <figcaption id="imageCaption"></figcaption>
+        </figure>
+        <div class="product-introduction">
+          <p class="eyebrow" id="productCategory"></p>
+          <h1 id="productTitle"></h1>
+          <div class="gold-rule"></div>
+          <p class="product-summary" id="productSummary"></p>
+          <p class="product-area" id="productArea"></p>
+          <a class="button" id="requestLink" href="/#booking" data-detail="enquire">Request information</a>
+          <p class="quiet-note" data-detail="availability">Availability confirmed personally, on request.</p>
+        </div>
+      </section>
+      <section class="product-information" aria-labelledby="informationTitle">
+        <div class="product-story">
+          <p class="eyebrow" data-detail="details_label">A closer look</p>
+          <h2 id="informationTitle" data-detail="about">About this experience</h2>
+          <p id="productDescription"></p>
+        </div>
+        <aside class="product-facts" aria-labelledby="factsTitle">
+          <h2 id="factsTitle" data-detail="facts">At a glance</h2>
+          <dl id="productFacts"></dl>
+          <p class="privacy-note" data-detail="privacy">We show areas, never private addresses. Final details are confirmed before booking.</p>
+        </aside>
+      </section>
+    </article>
+    <noscript><p class="page-status">Please enable JavaScript to view this product, or contact hello@vedara.eu.</p></noscript>
+  </main>
+  <footer class="product-footer"><a href="mailto:hello@vedara.eu">hello@vedara.eu</a><span>VEDARA · IBIZA</span></footer>
+</body>
+</html>

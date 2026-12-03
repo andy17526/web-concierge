@@ -99,10 +99,55 @@ function mapConciergeServiceBySlug(slug) {
   return null;
 }
 
+function publicServiceDetail(row) {
+  // Whitelist detail fields: never return provider, pricing or arbitrary JSON.
+  return {
+    slug: row.slug,
+    title: row.title,
+    category: row.category,
+    zone: row.zone || null,
+    location_precision: row.zone ? 'area' : 'pending',
+    availability_status: 'on_request',
+    max_guests: row.max_guests || null,
+    car_class: normalizeCarClass(row),
+    featured_image: row.featured_image || null,
+    // Free-form operational copy has not been reviewed for publication.
+    // The detail page uses translated, price-free enquiry copy instead.
+    summary: null,
+    description: null
+  };
+}
+
+async function respondWithDetail(slug, res) {
+  if (typeof slug !== 'string' || slug.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return res.status(400).json({ error: 'Invalid listing slug' });
+  }
+  const brochure = publicCatalog().find(row => row.slug === slug);
+  if (brochure) return res.status(200).json({ ok: true, data: brochure });
+
+  const fallback = FALLBACK_LISTINGS.find(row => row.slug === slug && !['villa', 'yacht'].includes(row.category));
+  try {
+    const rows = await supabaseRequest(
+      `listings?select=slug,title,category,zone,max_guests,car_class,featured_image&slug=eq.${encodeURIComponent(slug)}&active=eq.true&category=not.in.(villa,yacht)&limit=1`
+    );
+    if (!rows.length) return res.status(404).json({ error: 'Listing not found' });
+    return res.status(200).json({ ok: true, data: publicServiceDetail(rows[0]) });
+  } catch (error) {
+    const message = String(error.message);
+    if (message === 'Database not configured' || message.includes("Could not find the table 'public.listings'")) {
+      if (fallback) return res.status(200).json({ ok: true, data: publicServiceDetail(fallback), source: 'service-fallback' });
+      return res.status(404).json({ error: 'Listing not found' });
+    }
+    return res.status(503).json({ error: 'Could not load listing' });
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (req.query.listing !== undefined) return respondWithDetail(req.query.listing, res);
 
   // Share the existing function so the deployment stays within Hobby's
   // twelve-function limit. This mode never queries availability or the DB.

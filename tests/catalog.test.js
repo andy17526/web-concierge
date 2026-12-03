@@ -104,6 +104,94 @@ test('inline scripts compile and static markup contains no advertised amounts', 
   assert.match(fs.readFileSync('.vercelignore', 'utf8'), /^PDFs\/$/m);
 });
 
+test('homepage cover and sharing previews use the real Can Goi photograph', () => {
+  const html = fs.readFileSync('web.html', 'utf8');
+  const heroStyle = html.match(/\.hero-bg\s*\{([^}]+)\}/);
+  assert.ok(heroStyle);
+  assert.match(heroStyle[1], /url\('\/assets\/catalog\/can-goi\.jpg'\)/);
+  assert.doesNotMatch(html, /photo-1571896349842-33c89424de2d/);
+  assert.match(html, /property="og:image" content="https:\/\/www\.vedara\.eu\/assets\/catalog\/can-goi\.jpg"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/www\.vedara\.eu\/assets\/catalog\/can-goi\.jpg"/);
+});
+
+test('every brochure has an isolated detail response with three-language descriptions', async () => {
+  for (const row of publicCatalog()) {
+    const result = await invoke(search, { listing: row.slug });
+    assert.equal(result.status, 200);
+    assert.equal(result.body.data.slug, row.slug);
+    assert.ok(!Array.isArray(result.body.data));
+    assert.deepEqual(Object.keys(result.body.data.description).sort(), ['ar', 'en', 'es']);
+    assert.doesNotMatch(JSON.stringify(result.body), /price_from|price_unit|sourceFile|\.pdf|€|provider_id/);
+  }
+});
+
+test('detail mode rejects malformed slugs and does not revive legacy sample villas', async () => {
+  assert.equal((await invoke(search, { listing: ['villa-alen'] })).status, 400);
+  assert.equal((await invoke(search, { listing: 'villa-alen&active=eq.false' })).status, 400);
+  assert.equal((await invoke(search, { listing: '../ops' })).status, 400);
+  assert.equal((await invoke(search, { listing: 'villa-alen' }, 'POST')).status, 405);
+  const previousUrl = process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_URL;
+  try {
+    assert.equal((await invoke(search, { listing: 'villa1' })).status, 404);
+    assert.equal((await invoke(search, { listing: 'not-a-real-listing' })).status, 404);
+    const car = await invoke(search, { listing: 'car2' });
+    assert.equal(car.status, 200);
+    assert.equal(car.body.data.title, 'BMW X5');
+    assert.doesNotMatch(JSON.stringify(car.body), /price|provider|latitude|longitude/);
+  } finally {
+    if (previousUrl !== undefined) process.env.SUPABASE_URL = previousUrl;
+  }
+});
+
+test('database detail is active-only and never publishes unreviewed free-form descriptions', async () => {
+  const originalFetch = global.fetch;
+  const previousUrl = process.env.SUPABASE_URL;
+  const previousKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  process.env.SUPABASE_URL = 'https://database.invalid';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-only';
+  let url;
+  let rows = [{
+    slug: 'car2', title: 'BMW X5', category: 'car_rental', zone: 'Ibiza',
+    max_guests: 5, price_from: 500, provider_id: 999, summary: 'From 500 euros per day',
+    description: 'Desde 500 euros por día. Private operational information.', details_json: { private: true }
+  }];
+  global.fetch = async requestedUrl => {
+    url = requestedUrl;
+    return { ok: true, text: async () => JSON.stringify(rows) };
+  };
+  try {
+    const result = await invoke(search, { listing: 'car2' });
+    assert.equal(result.status, 200);
+    assert.match(url, /slug=eq.car2&active=eq.true&category=not.in.\(villa,yacht\)/);
+    assert.doesNotMatch(JSON.stringify(result.body), /price|provider|500|999|private|EUR|€/i);
+    assert.equal(result.body.data.summary, null);
+    assert.equal(result.body.data.description, null);
+    assert.doesNotMatch(url, /summary|description/);
+    rows = [];
+    assert.equal((await invoke(search, { listing: 'car2' })).status, 404);
+    global.fetch = async () => { throw new Error('Database error containing confidential data'); };
+    const failure = await invoke(search, { listing: 'car2' });
+    assert.equal(failure.status, 503);
+    assert.doesNotMatch(JSON.stringify(failure.body), /confidential/);
+  } finally {
+    global.fetch = originalFetch;
+    if (previousUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previousUrl;
+    if (previousKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previousKey;
+  }
+});
+
+test('detail page uses a static rewrite and does not add a thirteenth function', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  assert.ok(config.rewrites.some(route => route.source === '/experiencias/:slug' && route.destination === '/producto.html'));
+  new vm.Script(fs.readFileSync('assets/product.js', 'utf8'));
+  assert.ok(!fs.existsSync('api/product.js'));
+  const html = fs.readFileSync('producto.html', 'utf8');
+  assert.doesNotMatch(html, /€|class="collection-grid"/);
+});
+
 test('new catalog requests retain their identity in leads and interest notes', async () => {
   const handler = require('../api/lead');
   const originalFetch = global.fetch;

@@ -51,6 +51,14 @@ Busqueda avanzada (home):
 - Los originales de `PDFs/` no se publican (`.vercelignore`): pueden contener tarifas, mapas privados o contactos de terceros. Solo se publican fotografias seleccionadas en `assets/catalog/`.
 - El video MOV queda como material fuente privado, pendiente de conversion, revision y una futura integracion web.
 
+Fichas individuales de producto:
+- Las imagenes y los titulos del catalogo y del buscador enlazan a `/experiencias/<slug>?lang=es` (tambien EN/AR). Las galerias de coches y deportes acuaticos de la home abren sus fichas.
+- `producto.html`, `assets/product.css` y `assets/product.js` muestran un unico producto, sin recomendaciones de otros productos ni tarifas.
+- Las descripciones revisadas de villas y barcos estan en `lib/catalog-descriptions.js`. Los datos desconocidos siguen pendientes de consulta.
+- `GET /api/search?listing=<slug>` reutiliza el buscador: no agrega funciones serverless. Valida el slug y devuelve `400`, `404` o `503` segun el caso.
+- Los servicios de Supabase solo se muestran si estan activos; no se publican datos de proveedor, campos de precio ni JSON interno. Sus descripciones operativas de texto libre no se publican: hasta revisarlas, la ficha utiliza un texto de consulta traducido y sin tarifas.
+- El boton de solicitud vuelve a `/?product=<slug>&lang=es#booking`, conserva el producto seleccionado y el idioma. La ruta de detalle funciona al abrir enlaces directamente o recargar.
+
 Regenerar fotografias (Node con las dependencias actuales; optimizacion en Windows):
 1. `node scripts/extract-catalog-images.js`
 2. `pwsh -File scripts/optimize-catalog-images.ps1`
@@ -59,6 +67,7 @@ Regenerar fotografias (Node con las dependencias actuales; optimizacion en Windo
 Pruebas locales, sin escrituras de datos ni servicios externos:
 - `node --test tests/catalog.test.js`
 - `tests/browser-smoke.js` comprueba la home en Edge con Playwright instalado aparte. Usar `PLAYWRIGHT_PATH` para indicar su modulo y `SMOKE_OUTPUT` para guardar capturas opcionales. No requiere dependencias adicionales de produccion.
+- `node tests/product-browser-smoke.js` comprueba enlaces de imagen, teclado, fichas individuales, recarga, solicitud, arabe RTL, errores y movil con la misma configuracion de Playwright.
 
 ## Portal operativo seguro
 - URL interna: `/ops` (rewrite a `ops.html`).
