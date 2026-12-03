@@ -2042,6 +2042,77 @@
       flex-direction: row-reverse;
     }
 
+    /* ── BROCHURE COLLECTION ────────────────────────────── */
+    .collection {
+      padding: var(--sp-sec) var(--sp-page);
+    }
+
+    .collection-light {
+      background: var(--c-ivory);
+      color: var(--c-bg);
+    }
+
+    .collection-dark {
+      background: var(--c-deep);
+      color: var(--c-sand);
+    }
+
+    .collection-intro {
+      max-width: 650px;
+      font: 300 24px/1.6 var(--f-italic);
+      margin-bottom: 56px;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 48px 28px;
+    }
+
+    .collection-card {
+      border-bottom: 1px solid var(--c-rule-lg);
+      padding-bottom: 28px;
+    }
+
+    .collection-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .collection-card h3 {
+      font: 400 28px/1.2 var(--f-display);
+      margin: 12px 0;
+    }
+
+    .collection-meta, .collection-note, .map-note {
+      font: 400 12px/1.8 var(--f-ui);
+      margin: 12px 0;
+    }
+
+    .collection-summary {
+      font: 300 20px/1.5 var(--f-italic);
+      margin: 16px 0;
+    }
+
+    .collection-card .btn {
+      margin-top: 16px;
+      padding: 16px 24px;
+      letter-spacing: .15em;
+    }
+
+    .map-note {
+      color: var(--c-sand);
+    }
+
+    .result-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     /* ── RESPONSIVE ─────────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
 
@@ -2726,14 +2797,14 @@
         <div class="strip-icon">🏛️</div>
         <div>
           <div class="strip-label" data-i18n="s1l">Luxury Villas</div>
-          <div class="strip-val" data-i18n="s1v">From €3,500 / night</div>
+          <div class="strip-val" data-i18n="s1v">Your own place on the island</div>
         </div>
       </div>
       <div class="strip-item">
         <div class="strip-icon">⛵</div>
         <div>
           <div class="strip-label" data-i18n="s2l">Private Yachts</div>
-          <div class="strip-val" data-i18n="s2v">Charter from €1,800</div>
+          <div class="strip-val" data-i18n="s2v">Days to remember at sea</div>
         </div>
       </div>
       <div class="strip-item">
@@ -2827,6 +2898,7 @@
       </div>
       <div class="map-panel">
         <div id="searchMap" aria-label="Interactive map"></div>
+        <p class="map-note" data-i18n="map_note">Approximate areas only, not private addresses. Availability and capacity to be confirmed on request.</p>
       </div>
     </div>
   </section>
@@ -2924,133 +2996,13 @@
     </div>
   </section>
 
-  <!-- VILLA 1 -->
-  <section class="featured feat-light" id="villas">
-    <div class="feat-inner">
-      <div class="feat-images">
-        <div class="feat-img-main"
-          style="background:url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=85') center/cover no-repeat">
-          <div class="feat-tag" data-i18n="vtag1">South Ibiza</div>
-        </div>
-        <div class="feat-img-row">
-          <div
-            style="background:url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=600&q=80') center/cover no-repeat">
-          </div>
-          <div
-            style="background:url('https://images.unsplash.com/photo-1544984243-ec57ea16fe25?w=600&q=80') center/cover no-repeat">
-          </div>
-        </div>
-      </div>
-      <div class="feat-content">
-        <div class="u-label" data-i18n="v_label">Villa Spotlight</div>
-        <h2 class="u-title">Villa<br>Tramontana</h2>
-        <div class="feat-loc">📍 <span data-i18n="v1_loc">Es Cubells, South Ibiza</span></div>
-        <div class="u-gold-bar"></div>
-        <p class="feat-desc" data-i18n="v1_desc">An architectural masterpiece above the cliffs of Es Cubells. Six
-          en-suite bedrooms, two infinity pools, a private gym and direct sea access.</p>
-        <div class="feat-amen">
-          <div class="amenity" data-i18n="v1a1">6 Bedrooms · 6 Bathrooms</div>
-          <div class="amenity" data-i18n="v1a2">2 Infinity Pools</div>
-          <div class="amenity" data-i18n="v1a3">Private Chef Available</div>
-          <div class="amenity" data-i18n="v1a4">Panoramic Sea Views</div>
-          <div class="amenity" data-i18n="v1a5">Gym &amp; Wellness Suite</div>
-          <div class="amenity" data-i18n="v1a6">24/7 Staff Included</div>
-        </div>
-        <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€8,500<span class="price-unit" data-i18n="per_night">/ night</span></div>
-          </div>
-          <a href="#booking" class="btn btn-gold" data-i18n="v_cta" data-product-slug="villa1">Request This Villa</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VILLA 2 -->
-  <section class="featured feat-light">
-    <div class="feat-inner rev">
-      <div class="feat-content">
-        <div class="u-label" data-i18n="v_label">Villa Spotlight</div>
-        <h2 class="u-title">Villa<br>Sol Naciente</h2>
-        <div class="feat-loc">📍 <span data-i18n="v2_loc">Santa Eulària, East Ibiza</span></div>
-        <div class="u-gold-bar"></div>
-        <p class="feat-desc" data-i18n="v2_desc">A contemporary jewel facing the sunrise over Santa Eulària bay. Four
-          en-suite bedrooms, heated pool, rooftop terrace and open-plan living.</p>
-        <div class="feat-amen">
-          <div class="amenity" data-i18n="v2a1">4 Bedrooms · 4 Bathrooms</div>
-          <div class="amenity" data-i18n="v2a2">Heated Pool &amp; Jacuzzi</div>
-          <div class="amenity" data-i18n="v2a3">Rooftop Terrace</div>
-          <div class="amenity" data-i18n="v2a4">Bay &amp; Sunrise Views</div>
-          <div class="amenity" data-i18n="v2a5">Cinema Room</div>
-          <div class="amenity" data-i18n="v2a6">24/7 Staff Included</div>
-        </div>
-        <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€5,200<span class="price-unit" data-i18n="per_night">/ night</span></div>
-          </div>
-          <a href="#booking" class="btn btn-gold" data-i18n="v_cta" data-product-slug="villa2">Request This Villa</a>
-        </div>
-      </div>
-      <div class="feat-images">
-        <div class="feat-img-main"
-          style="background:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&q=85') center/cover no-repeat">
-          <div class="feat-tag" data-i18n="vtag2">East Ibiza</div>
-        </div>
-        <div class="feat-img-row">
-          <div
-            style="background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80') center/cover no-repeat">
-          </div>
-          <div
-            style="background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80') center/cover no-repeat">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VILLA 3 -->
-  <section class="featured feat-light">
-    <div class="feat-inner">
-      <div class="feat-images">
-        <div class="feat-img-main"
-          style="background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=85') center/cover no-repeat">
-          <div class="feat-tag" data-i18n="vtag3">North Ibiza</div>
-        </div>
-        <div class="feat-img-row">
-          <div
-            style="background:url('https://images.unsplash.com/photo-1567684014761-b65e2e59b9eb?w=600&q=80') center/cover no-repeat">
-          </div>
-          <div
-            style="background:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80') center/cover no-repeat">
-          </div>
-        </div>
-      </div>
-      <div class="feat-content">
-        <div class="u-label" data-i18n="v_label">Villa Spotlight</div>
-        <h2 class="u-title">Villa<br>Cala Nova</h2>
-        <div class="feat-loc">📍 <span data-i18n="v3_loc">San Juan, North Ibiza</span></div>
-        <div class="u-gold-bar"></div>
-        <p class="feat-desc" data-i18n="v3_desc">Secluded in the pine forests of San Juan — total privacy. Eight
-          bedrooms, a 25-metre pool and private beach access.</p>
-        <div class="feat-amen">
-          <div class="amenity" data-i18n="v3a1">8 Bedrooms · 8 Bathrooms</div>
-          <div class="amenity" data-i18n="v3a2">25m Private Pool</div>
-          <div class="amenity" data-i18n="v3a3">Private Beach Access</div>
-          <div class="amenity" data-i18n="v3a4">Forest &amp; Sea Views</div>
-          <div class="amenity" data-i18n="v3a5">Outdoor Kitchen &amp; BBQ</div>
-          <div class="amenity" data-i18n="v3a6">24/7 Staff Included</div>
-        </div>
-        <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€12,000<span class="price-unit" data-i18n="per_night">/ night</span></div>
-          </div>
-          <a href="#booking" class="btn btn-gold" data-i18n="v_cta" data-product-slug="villa3">Request This Villa</a>
-        </div>
-      </div>
-    </div>
+  <section class="collection collection-light" id="villas">
+    <div class="u-label" data-i18n="v_label">Our villa collection</div>
+    <h2 class="u-title" data-i18n="memory_title">Can you imagine the memorable<br>moments you could create here?</h2>
+    <div class="u-gold-bar"></div>
+    <p class="collection-intro" data-i18n="memory_body">Long lunches, unhurried mornings, one more sunset together. Find your place on the island.</p>
+    <div class="collection-grid" id="villaCollection" aria-live="polite"></div>
+    <noscript>Please enable JavaScript to explore our collection, or contact hello@vedara.eu.</noscript>
   </section>
 
   <!-- EDITORIAL -->
@@ -3103,90 +3055,12 @@
     </div>
   </section>
 
-  <!-- YACHT 1 -->
-  <section class="featured feat-dark" id="yachts">
-    <div class="feat-inner">
-      <div class="feat-images">
-        <div class="feat-img-main"
-          style="background:url('https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=900&q=85') center/cover no-repeat">
-          <div class="feat-tag" data-i18n="ytag1">Featured Yacht</div>
-        </div>
-        <div class="feat-img-row">
-          <div
-            style="background:url('https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600&q=80') center/cover no-repeat">
-          </div>
-          <div
-            style="background:url('https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=600&q=80') center/cover no-repeat">
-          </div>
-        </div>
-      </div>
-      <div class="feat-content">
-        <div class="u-label" data-i18n="y_label">Yacht Charter</div>
-        <h2 class="u-title">Sunseeker<br>Manhattan 75</h2>
-        <div class="feat-loc">⚓ <span data-i18n="y1_loc">Ibiza Marina · Day &amp; Week Charters</span></div>
-        <div class="u-gold-bar"></div>
-        <p class="feat-desc" data-i18n="y1_desc">A 23-metre motor yacht with four en-suite cabins, flybridge sundeck and
-          professional crew. Perfect for Formentera day trips.</p>
-        <div class="feat-amen">
-          <div class="amenity" data-i18n="y1a1">4 Cabins · 8 Guests Max</div>
-          <div class="amenity" data-i18n="y1a2">Professional Crew Included</div>
-          <div class="amenity" data-i18n="y1a3">Flybridge &amp; Sundeck</div>
-          <div class="amenity" data-i18n="y1a4">Catering on Request</div>
-          <div class="amenity" data-i18n="y1a5">Jet Ski &amp; Water Toys</div>
-          <div class="amenity" data-i18n="y1a6">Day &amp; Weekly Charters</div>
-        </div>
-        <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€2,800<span class="price-unit" data-i18n="per_day">/ day</span></div>
-          </div>
-          <a href="#booking" class="btn btn-gold" data-i18n="y_cta" data-product-slug="yacht1">Charter This Yacht</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- YACHT 2 -->
-  <section class="featured feat-dark">
-    <div class="feat-inner rev">
-      <div class="feat-content">
-        <div class="u-label" data-i18n="y_label">Yacht Charter</div>
-        <h2 class="u-title">Azimut<br>Grande 27</h2>
-        <div class="feat-loc">⚓ <span data-i18n="y2_loc">Ibiza Marina · Superyacht</span></div>
-        <div class="u-gold-bar"></div>
-        <p class="feat-desc" data-i18n="y2_desc">Our flagship — a 27-metre superyacht with five cabins, beach club
-          platform, outdoor Jacuzzi and panoramic saloon.</p>
-        <div class="feat-amen">
-          <div class="amenity" data-i18n="y2a1">5 Cabins · 10 Guests Max</div>
-          <div class="amenity" data-i18n="y2a2">Beach Club Platform</div>
-          <div class="amenity" data-i18n="y2a3">Outdoor Jacuzzi</div>
-          <div class="amenity" data-i18n="y2a4">Panoramic Saloon</div>
-          <div class="amenity" data-i18n="y2a5">Full Crew &amp; Private Chef</div>
-          <div class="amenity" data-i18n="y2a6">Day &amp; Weekly Charters</div>
-        </div>
-        <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€4,500<span class="price-unit" data-i18n="per_day">/ day</span></div>
-          </div>
-          <a href="#booking" class="btn btn-gold" data-i18n="y_cta" data-product-slug="yacht2">Charter This Yacht</a>
-        </div>
-      </div>
-      <div class="feat-images">
-        <div class="feat-img-main"
-          style="background:url('https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?w=900&q=85') center/cover no-repeat">
-          <div class="feat-tag" data-i18n="ytag2">Superyacht</div>
-        </div>
-        <div class="feat-img-row">
-          <div
-            style="background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80') center/cover no-repeat">
-          </div>
-          <div
-            style="background:url('https://images.unsplash.com/photo-1499242611767-cf8b9be02854?w=600&q=80') center/cover no-repeat">
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="collection collection-dark" id="yachts">
+    <div class="u-label" data-i18n="y_label">Yacht Charter</div>
+    <h2 class="u-title" data-i18n="sea_title">Days at sea.<br>Memories that stay.</h2>
+    <div class="u-gold-bar"></div>
+    <p class="collection-intro" data-i18n="sea_body">Ibiza and Formentera, at your own pace. Tell us who you are travelling with and we will help you choose.</p>
+    <div class="collection-grid" id="yachtCollection" aria-live="polite"></div>
   </section>
 
   <!-- CARS 1 -->
@@ -3222,10 +3096,6 @@
           <div class="amenity" data-i18n-car="car1a6">24/7 Concierge Support</div>
         </div>
         <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€260<span class="price-unit" data-i18n="per_day">/ day</span></div>
-          </div>
           <a href="#booking" class="btn btn-gold" data-i18n-car="car_cta" data-product-slug="car2">Reserve This Car</a>
         </div>
       </div>
@@ -3251,10 +3121,6 @@
           <div class="amenity" data-i18n-car="car2a6">Priority Support 24/7</div>
         </div>
         <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€1,450<span class="price-unit" data-i18n="per_day">/ day</span></div>
-          </div>
           <a href="#booking" class="btn btn-gold" data-i18n-car="car_cta" data-product-slug="car3">Reserve This Car</a>
         </div>
       </div>
@@ -3308,10 +3174,6 @@
           <div class="amenity" data-i18n="w1a6">Beach Pickup Available</div>
         </div>
         <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€180<span class="price-unit" data-i18n="per_hr">/ hour</span></div>
-          </div>
           <a href="#booking" class="btn btn-gold" data-i18n="w_cta" data-product-slug="watersport1">Book Now</a>
         </div>
       </div>
@@ -3337,10 +3199,6 @@
           <div class="amenity" data-i18n="w2a6">Group Packages Available</div>
         </div>
         <div class="feat-price">
-          <div>
-            <div class="price-from" data-i18n="from">Starting From</div>
-            <div class="price-val">€120<span class="price-unit" data-i18n="per_sess">/ session</span></div>
-          </div>
           <a href="#booking" class="btn btn-gold" data-i18n="w_cta" data-product-slug="watersport2">Book Now</a>
         </div>
       </div>
@@ -3449,14 +3307,6 @@
             <option>3–6</option>
             <option>7–12</option>
             <option>12+</option>
-          </select>
-        </div>
-        <div class="form-grp"><label class="form-label" for="budget" data-i18n="fb">Budget</label>
-          <select id="budget" name="budget" class="form-select" autocomplete="off">
-            <option>€5k–€15k</option>
-            <option>€15k–€40k</option>
-            <option>€40k–€100k</option>
-            <option>€100k+</option>
           </select>
         </div>
         <div class="form-grp full"><label class="form-label" data-i18n="fsvc">Services</label>
@@ -3617,6 +3467,49 @@
       ar: { nav_tagline: "إيبيزا · الفخامة الخاصة", nav_exp: "التجارب", nav_villas: "الفيلات", nav_yachts: "اليخوت", nav_concierge: "الكونسيرج", nav_book: "احجز الآن", hero_eyebrow: "إيبيزا · منذ 2018 · أكثر من 200 ضيف", hero_title: "حيث تلتقي <em>الفخامة</em><br>بالبحر<br>الأبيض المتوسط", hero_sub: "فيلات خاصة ويخوت وكونسيرج متميز<br>لأكثر المسافرين تطلباً في العالم", cta1: "خطّط تجربتي", cta2: "اكتشف المزيد", scroll: "للأسفل", s1l: "فيلات فاخرة", s1v: "يبدأ من €3,500 / ليلة", s2l: "يخوت خاصة", s2v: "تشارتر من €1,800", s3l: "رياضات مائية", s3v: "جت سكي · فلايبورد", s4l: "كونسيرج VIP", s4v: "فريق متخصص 24/7", intro_label: "فلسفتنا", intro_title: "إيبيزا،<br>ما وراء<br>المألوف", intro_body: "نصمم تجارب فاخرة خاصة لمن لا يقبل أقل من الكمال. من الفيلات على المنحدرات إلى رحلات اليخوت الحصرية — كل تفصيل بتقدير وعناية.", stat1: "ضيف خدمناه", stat2: "وقت الاستجابة", stat3: "مخصص بالكامل", quote: '"مكالمة واحدة. شخص واحد. كل شيء مرتّب — قبل أن تصل."', quote_cite: "— وعد VEDARA", svc_label: "ما نقدمه", svc_title: "تجارب<br><em style='color:var(--c-gold-lt)'>حصرية</em>", svc_all: "عرض جميع الخدمات", svc1: "فيلات فاخرة", svc1d: "فيلات مختارة على المنحدرات والشاطئ مع مسابح خاصة وإطلالات بانورامية.", svc1l: "استكشاف الفيلات", svc2: "يخوت خاصة", svc2d: "رحلات حصرية حول إيبيزا وفورمينتيرا مع طاقم كامل وتموين.", svc2l: "استئجار يخت", svc3: "رياضات مائية", svc3d: "تأجير جت سكي وفلايبورد وباراسيلينغ وجولات ساحلية مرشدة.", svc3l: "احجز مغامرة", svc4: "كونسيرج VIP", svc4d: "شيف خاص وسائقون 24/7 وطاولات في النوادي وأمن شخصي.", svc4l: "خدمات VIP", v_label: "فيلا مختارة", v_cta: "طلب هذه الفيلا", vtag1: "جنوب إيبيزا", v1_loc: "إس كوبيلس، جنوب إيبيزا", v1_desc: "تحفة معمارية مطلة على منحدرات إس كوبيلس. ست غرف، مسبحان لا نهائيان، صالة رياضية ووصول للبحر.", v1a1: "6 غرف نوم · 6 حمامات", v1a2: "2 مسبح لا نهائي", v1a3: "شيف خاص متاح", v1a4: "إطلالة بانورامية على البحر", v1a5: "صالة رياضية وجناح صحي", v1a6: "فريق خدمة 24/7 شامل", vtag2: "شرق إيبيزا", v2_loc: "سانتا أولاريا، شرق إيبيزا", v2_desc: "جوهرة معاصرة تطل على شروق الشمس فوق خليج سانتا أولاريا. أربع غرف، مسبح مدفأ وتراس على السطح.", v2a1: "4 غرف نوم · 4 حمامات", v2a2: "مسبح مدفأ وجاكوزي", v2a3: "تراس سطح", v2a4: "إطلالة على الخليج والشروق", v2a5: "غرفة سينما", v2a6: "فريق خدمة 24/7 شامل", vtag3: "شمال إيبيزا", v3_loc: "سان خوان، شمال إيبيزا", v3_desc: "مختبئة بين غابات الصنوبر في سان خوان — خصوصية تامة. ثماني غرف، مسبح 25 متراً وممر خاص للشاطئ.", v3a1: "8 غرف نوم · 8 حمامات", v3a2: "مسبح خاص 25م", v3a3: "وصول خاص للشاطئ", v3a4: "إطلالة على الغابة والبحر", v3a5: "مطبخ خارجي وباربيكيو", v3a6: "فريق خدمة 24/7 شامل", from: "يبدأ من", per_night: "/ ليلة", per_day: "/ يوم", per_hr: "/ ساعة", per_sess: "/ جلسة", coll_label: "مجموعتنا", coll_title: "استكشاف<br>كل <em style='color:var(--c-gold-lt)'>فخامة</em>", coll_intro: "كل عقار وتجربة تمت مراجعتها شخصياً. لا ندرج ما لن نستخدمه بأنفسنا.", m1c: "فيلات · شمال إيبيزا", m1n: "فيلا ساليناس<br>إيستيت", m2c: "يخوت · تشارتر", m2n: "سانسيكر 75", m3c: "طعام · خاص", m3n: "تجربة الشيف", m4c: "رياضات مائية", m4n: "جت سكي والمزيد", y_label: "تشارتر يخت", y_cta: "احجز هذا اليخت", ytag1: "يخت مميز", y1_loc: "مرسى إيبيزا · يوم وأسبوع", y1_desc: "يخت موتور رائع بطول 23 متراً مع أربع كابينات، فلاي بريدج وطاقم محترف. مثالي لرحلات فورمينتيرا.", y1a1: "4 كابينات · أقصى 8 أشخاص", y1a2: "طاقم محترف شامل", y1a3: "فلاي بريدج وطابق شمسي", y1a4: "تموين بالطلب", y1a5: "جت سكي وألعاب مائية", y1a6: "تشارتر يومي وأسبوعي", ytag2: "سوبر يخت", y2_loc: "مرسى إيبيزا · سوبر يخت", y2_desc: "سفينتنا الرائدة — سوبر يخت 27 متراً مع خمس كابينات ومنصة بيتش كلوب وجاكوزي خارجي وصالون بانورامي.", y2a1: "5 كابينات · أقصى 10 أشخاص", y2a2: "منصة بيتش كلوب", y2a3: "جاكوزي خارجي", y2a4: "صالون بانورامي", y2a5: "طاقم كامل وشيف خاص", y2a6: "تشارتر يومي وأسبوعي", w_label: "تأجير جت سكي", w_label2: "تجربة مائية", w_cta: "احجز الآن", wtag1: "جت سكي", w1em: "تجربة", w1_loc: "بلايا دن بوسا · تالامانكا · لاس ساليناس", w1_desc: "أسطولنا من Sea-Doo وYamaha لجولات فردية أو ثنائية على أجمل سواحل إيبيزا.", w1a1: "فردي وثنائي", w1a2: "ساعة أو ساعتان أو يوم كامل", w1a3: "مسارات ساحلية مرشدة", w1a4: "إحاطة أمنية شاملة", w1a5: "أسطول Sea-Doo وYamaha", w1a6: "التقاط من الشاطئ متاح", wtag2: "أدرينالين", w2_title: "فلاي بورد و<br><em style='color:var(--c-gold-lt)'>باراسيلينغ</em>", w2_loc: "جميع الشواطئ الرئيسية · إيبيزا", w2_desc: "فلاي بورد وباراسيلينغ فوق المياه الكريستالية لإيبيزا. لا تحتاج خبرة — مدربونا يرشدونك.", w2a1: "جلسات فلاي بورد", w2a2: "رحلات باراسيلينغ", w2a3: "جميع المستويات مرحب بها", w2a4: "مدربون معتمدون", w2a5: "المعدات مشمولة", w2a6: "باقات جماعية متاحة", vip_label: "خدمات VIP", vip_title: "منسّقك الشخصي<br>في <em style='color:var(--c-gold-lt)'>إيبيزا</em>", vip_body: "من لحظة وصولك حتى مغادرتك، يدير كونسيرجك المخصص كل تفصيل.", vip1: "شيف خاص", vip1d: "مطبخ متوسطي ودولي · جميع الأنظمة الغذائية", vip2: "نقل خاص · 24/7", vip2d: "المطار، النوادي، الشواطئ · أسطول فاخر متاح", vip3: "دخول النوادي والفعاليات", vip3d: "أوشوايا، باتشا، هاي · طاولات مميزة مضمونة", vip4: "أمن شخصي", vip4d: "حماية مهنية بتكتم تام", badge: "استجابة<br>مضمونة", form_label: "اطلب تجربتك", form_title: "ابدأ<br>قصتك في إيبيزا", form_sub: "أخبرنا برؤيتك — نحن نتولى كل شيء", fn: "الاسم الكامل", fn_ph: "اسمك", fe: "البريد الإلكتروني", fp: "واتساب / الهاتف", fc: "البلد", c_us: "الولايات المتحدة", c_uk: "المملكة المتحدة", c_uae: "الإمارات / السعودية", c_q: "قطر / الكويت", c_o: "أخرى", fa: "تاريخ الوصول", fd: "تاريخ المغادرة", fg: "عدد الضيوف", fb: "الميزانية التقديرية", fsvc: "الخدمات المطلوبة", fr: "طلبات خاصة", fr_ph: "المناسبة، التفضيلات، الأنظمة الغذائية...", p1: "فيلا فاخرة", p2: "يخت خاص", p3: "جت سكي / مائية", p4: "شيف خاص", p5: "سائق 24/7", p6: "دخول النوادي", p7: "أمن خاص", fn_strong: "رد خلال ساعتين", fn_rest: "معلوماتك سرية تماماً", f_submit: "إرسال طلبي", t_label: "تقييمات الضيوف", t_title: "كلمات<br><em style='color:var(--c-gold-lt)'>ضيوفنا</em>", t1: "كل شيء كان مرتباً بشكل مثالي — الفيلا، الشيف، اليخت. لم نضطر للتفكير في أي تفصيل.", t2: "أكثر تجربة سلسة مررت بها في إيبيزا. الشيف الخاص وحده جعل الرحلة لا تُنسى.", t3: "فيلا في اللحظة الأخيرة وكل شيء جاهز خلال 24 ساعة. هذا النوع من الخدمة مستحيل إيجاده.", mkt_text: "نخدم عملاء من", mkt_uk: "المملكة المتحدة", mkt_us: "الولايات المتحدة", mkt_uae: "الإمارات والخليج", mkt_sa: "المملكة العربية السعودية", wa_cta: "💬 راسلنا على واتساب", f_tag: '"إيبيزا، بلا تنازلات.<br>تجربتك، مصممة بكمال."', f_services: "الخدمات", f_company: "الشركة", f_contact: "التواصل", f_about: "من نحن", f_port: "محفظتنا", f_press: "الإعلام", f_careers: "وظائف", f_partners: "شركاء", f_hours: "ساعات العمل:", f_yr: "طوال العام", f_copy: "© 2025 VEDARA · جميع الحقوق محفوظة", f_priv: "سياسة الخصوصية", f_cook: "سياسة ملفات الارتباط", f_terms: "الشروط والأحكام" }
     };
 
+    const COLLECTION_UI = {
+      en: {
+        s1v: 'Your own place on the island', s2v: 'Days to remember at sea',
+        memory_title: 'Can you imagine the memorable<br>moments you could create here?',
+        memory_body: 'Long lunches, unhurried mornings, one more sunset together. Find your place on the island.',
+        sea_title: 'Days at sea.<br>Memories that stay.',
+        sea_body: 'Ibiza and Formentera, at your own pace. Tell us who you are travelling with and we will help you choose.',
+        map_note: 'Approximate areas only, not private addresses. Availability and capacity to be confirmed on request.',
+        approximate: 'Approximate area', pending: 'Area to be confirmed', port: 'Approximate home port area',
+        guests: 'guests', bedrooms: 'bedrooms', capacity_pending: 'Capacity on request',
+        enquire: 'Request information', on_request: 'Availability on request',
+        load_error: 'We could not load the collection. Please contact hello@vedara.eu.',
+        v_label: 'Our villa collection'
+      },
+      es: {
+        s1v: 'Tu lugar en la isla', s2v: 'Días para recordar en el mar',
+        memory_title: '¿Te imaginas los momentos memorables<br>que puedes crear aquí?',
+        memory_body: 'Sobremesas largas, mañanas sin prisa, un atardecer más juntos. Encuentra tu lugar en la isla.',
+        sea_title: 'Días en el mar.<br>Recuerdos que se quedan.',
+        sea_body: 'Ibiza y Formentera, a tu ritmo. Cuéntanos con quién viajas y te ayudamos a elegir.',
+        map_note: 'Solo zonas aproximadas, nunca direcciones privadas. Disponibilidad y capacidad sujetas a confirmación.',
+        approximate: 'Zona aproximada', pending: 'Zona por confirmar', port: 'Zona aproximada del puerto base',
+        guests: 'huéspedes', bedrooms: 'habitaciones', capacity_pending: 'Capacidad a consultar',
+        enquire: 'Solicitar información', on_request: 'Disponibilidad a consultar',
+        load_error: 'No pudimos cargar la colección. Escríbenos a hello@vedara.eu.',
+        v_label: 'Nuestra colección de villas'
+      },
+      ar: {
+        s1v: 'مكانك الخاص على الجزيرة', s2v: 'أيام لا تُنسى في البحر',
+        memory_title: 'هل تتخيل اللحظات التي لا تُنسى<br>التي يمكنك صنعها هنا؟',
+        memory_body: 'وجبات طويلة وصباحات هادئة وغروب آخر معًا. اعثر على مكانك على الجزيرة.',
+        sea_title: 'أيام في البحر.<br>وذكريات تبقى.',
+        sea_body: 'إيبيزا وفورمينتيرا على إيقاعك. أخبرنا مع من تسافر وسنساعدك على الاختيار.',
+        map_note: 'مناطق تقريبية فقط، وليست عناوين خاصة. التوافر والسعة يخضعان للتأكيد عند الطلب.',
+        approximate: 'منطقة تقريبية', pending: 'المنطقة بانتظار التأكيد', port: 'منطقة الميناء التقريبية',
+        guests: 'ضيوف', bedrooms: 'غرف نوم', capacity_pending: 'السعة عند الاستفسار',
+        enquire: 'طلب معلومات', on_request: 'التوافر عند الطلب',
+        load_error: 'تعذر تحميل المجموعة. تواصل معنا عبر hello@vedara.eu.',
+        v_label: 'مجموعة الفيلات'
+      }
+    };
+    Object.keys(COLLECTION_UI).forEach(lang => Object.assign(T[lang], COLLECTION_UI[lang]));
+
     const SEARCH_UI = {
       en: {
         label: 'Search Experience', title: 'Find your Ibiza match by dates, activity and map', checkin: 'Check-in', checkout: 'Check-out',
@@ -3625,7 +3518,7 @@
         c_all: 'All', c_package: 'Full Package', c_individual: 'Individual Services',
         cs_all: 'All individual services', cs_chef: 'Private Chef', cs_driver: '24/7 Driver', cs_club: 'Club Access', cs_security: 'Personal Security',
         car_all: 'All', car_standard: 'Standard', car_premium: 'Premium', car_luxury: 'Luxury',
-        summary_idle: 'Select filters to explore our collection.', summary_count: '{count} options available in your current map area.',
+        summary_idle: 'Explore our collection. Availability is confirmed personally.', summary_count: '{count} options to enquire about. Availability subject to confirmation.',
         summary_none: 'No results for this filter combination.', pick: 'Select for booking', unit_night: '/ night', unit_day: '/ day', unit_hour: '/ hour', unit_package: '/ package',
         type_villa: 'Villa', type_yacht: 'Yacht', type_watersport: 'Water Sport', type_concierge_package: 'Concierge Package', type_concierge_individual: 'Concierge Service', type_car_rental: 'Car Rental'
       },
@@ -3636,7 +3529,7 @@
         c_all: 'Todo', c_package: 'Paquete completo', c_individual: 'Servicios individuales',
         cs_all: 'Todos los servicios individuales', cs_chef: 'Chef privado', cs_driver: 'Conductor 24/7', cs_club: 'Acceso a clubes', cs_security: 'Seguridad personal',
         car_all: 'Todas', car_standard: 'Estandar', car_premium: 'Premium', car_luxury: 'Alta gama',
-        summary_idle: 'Selecciona filtros para explorar la coleccion.', summary_count: '{count} opciones disponibles en el area visible del mapa.',
+        summary_idle: 'Explora la colección. Confirmamos la disponibilidad personalmente.', summary_count: '{count} opciones para consultar. Disponibilidad sujeta a confirmación.',
         summary_none: 'No hay resultados para esta combinacion de filtros.', pick: 'Seleccionar para reservar', unit_night: '/ noche', unit_day: '/ dia', unit_hour: '/ hora', unit_package: '/ paquete',
         type_villa: 'Villa', type_yacht: 'Yate', type_watersport: 'Deporte acuatico', type_concierge_package: 'Paquete concierge', type_concierge_individual: 'Servicio concierge', type_car_rental: 'Alquiler de coche'
       },
@@ -3647,7 +3540,7 @@
         c_all: 'الكل', c_package: 'باقة كاملة', c_individual: 'خدمات فردية',
         cs_all: 'كل الخدمات الفردية', cs_chef: 'شيف خاص', cs_driver: 'سائق 24/7', cs_club: 'دخول النوادي', cs_security: 'امن شخصي',
         car_all: 'الكل', car_standard: 'عادية', car_premium: 'بريميوم', car_luxury: 'فاخرة',
-        summary_idle: 'اختر الفلاتر لاستكشاف المجموعة.', summary_count: '{count} خيارات متاحة ضمن نطاق الخريطة الحالي.',
+        summary_idle: 'استكشف المجموعة. نؤكد التوافر شخصيًا.', summary_count: '{count} خيارات للاستفسار. التوافر يخضع للتأكيد.',
         summary_none: 'لا توجد نتائج لهذه الفلاتر.', pick: 'اختيار للحجز', unit_night: '/ ليلة', unit_day: '/ يوم', unit_hour: '/ ساعة', unit_package: '/ باقة',
         type_villa: 'فيلا', type_yacht: 'يخت', type_watersport: 'رياضة مائية', type_concierge_package: 'باقة كونسيرج', type_concierge_individual: 'خدمة كونسيرج', type_car_rental: 'تاجير سيارة'
       }
@@ -3731,6 +3624,7 @@
         b.classList.toggle('active', b.dataset.lang === lang)
       );
       if (typeof refreshSearchLanguage === 'function') refreshSearchLanguage();
+      renderCollections();
     }
 
     /* ── NAV SCROLL ──────────────────────────────────────── */
@@ -3807,17 +3701,91 @@
       rows: []
     };
 
-    function formatPrice(value) {
-      const n = Number(value || 0);
-      if (!Number.isFinite(n)) return '€0';
-      return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    let collectionRows = [];
+    let collectionFailed = false;
+
+    function collectionCopy() {
+      return COLLECTION_UI[document.documentElement.lang] || COLLECTION_UI.en;
     }
 
-    function unitKey(unit) {
-      if (unit === 'night') return 'unit_night';
-      if (unit === 'hour') return 'unit_hour';
-      if (unit === 'package') return 'unit_package';
-      return 'unit_day';
+    function listingText(row) {
+      const copy = collectionCopy();
+      const lang = document.documentElement.lang || 'en';
+      const meta = [];
+      if (row.max_guests) meta.push(`${row.max_guests} ${copy.guests}`);
+      else meta.push(copy.capacity_pending);
+      if (row.bedrooms) meta.push(`${row.bedrooms} ${copy.bedrooms}`);
+      return {
+        location: row.zone ? `${row.zone} · ${row.category === 'yacht' ? copy.port : copy.approximate}` : copy.pending,
+        meta: meta.join(' · '),
+        summary: row.summary && typeof row.summary === 'object' ? row.summary[lang] || row.summary.en : ''
+      };
+    }
+
+    function createListingCard(row, compact = false) {
+      const copy = collectionCopy();
+      const text = listingText(row);
+      const card = document.createElement('article');
+      card.className = compact ? 'result-card' : 'collection-card';
+      const image = document.createElement('img');
+      image.src = row.featured_image || '';
+      image.alt = row.title;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      const imageWrap = document.createElement('div');
+      imageWrap.className = compact ? 'result-image' : 'collection-image';
+      imageWrap.appendChild(image);
+      card.appendChild(imageWrap);
+      const body = document.createElement('div');
+      const addText = (tag, className, value) => {
+        const el = document.createElement(tag);
+        el.className = className;
+        el.textContent = value;
+        body.appendChild(el);
+      };
+      addText('h3', compact ? 'result-name' : '', row.title);
+      addText('p', compact ? 'result-meta' : 'collection-meta', text.location);
+      addText('p', compact ? 'result-meta' : 'collection-meta', text.meta);
+      if (text.summary) addText('p', 'collection-summary', text.summary);
+      addText('p', 'collection-note', copy.on_request);
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = compact ? 'result-action' : 'btn btn-gold';
+      action.textContent = copy.enquire;
+      action.addEventListener('click', event => {
+        event.stopPropagation();
+        setRequestedProduct(row.slug);
+        location.hash = '#booking';
+        document.getElementById('fullName')?.focus({ preventScroll: true });
+      });
+      body.appendChild(action);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderCollections() {
+      ['villa', 'yacht'].forEach(category => {
+        const container = document.getElementById(`${category}Collection`);
+        if (!container) return;
+        container.replaceChildren();
+        if (collectionFailed) container.textContent = collectionCopy().load_error;
+        collectionRows.filter(row => row.category === category).forEach(row => {
+          container.appendChild(createListingCard(row));
+        });
+      });
+    }
+
+    async function loadCollections() {
+      try {
+        const response = await fetch('/api/catalog');
+        if (!response.ok) throw new Error('Catalog unavailable');
+        const json = await response.json();
+        if (!Array.isArray(json.data)) throw new Error('Invalid catalog');
+        collectionRows = json.data;
+      } catch (_) {
+        collectionFailed = true;
+      }
+      renderCollections();
     }
 
     function categoryKey(category) {
@@ -3835,7 +3803,7 @@
     }
 
     function clearMarkers() {
-      searchState.markers.forEach(marker => marker.remove());
+      searchState.markers.forEach(({ marker }) => marker.remove());
       searchState.markers = [];
     }
 
@@ -3867,12 +3835,29 @@
         card.classList.toggle('active', card.dataset.resultId === String(id));
       });
       searchState.markers.forEach(({ marker, rowId }) => {
+        if (typeof marker.setStyle === 'function') {
+          marker.setStyle({ fillOpacity: rowId === id ? .6 : .2 });
+          return;
+        }
         const el = marker.getElement();
         if (!el) return;
         const pin = el.querySelector('.map-pin');
         if (!pin) return;
         pin.classList.toggle('active', rowId === id);
       });
+    }
+
+    function focusResultOnMap(id) {
+      setActiveResult(id);
+      const pair = searchState.markers.find(item => item.rowId === id);
+      if (!pair || !searchState.map) return;
+      searchState.programmaticMove = true;
+      try {
+        searchState.map.panTo(pair.marker.getLatLng(), { animate: false });
+        pair.marker.openPopup();
+      } finally {
+        searchState.programmaticMove = false;
+      }
     }
 
     function renderResults(rows) {
@@ -3896,72 +3881,46 @@
 
       const bounds = [];
       rows.forEach(row => {
-        const card = document.createElement('article');
-        card.className = 'result-card';
+        const card = createListingCard(row, true);
         card.dataset.resultId = String(row.id);
         card.tabIndex = 0;
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `${row.title} - ${copy.pick}`);
-        card.innerHTML = `
-          <div class="result-image" style="background-image:url('${row.featured_image || ''}')"></div>
-          <div>
-            <div class="result-type">${copy[categoryKey(row.category)] || row.category}</div>
-            <h3 class="result-name">${row.title}</h3>
-            <div class="result-meta">${row.zone || ''} · ${row.max_guests || 0} guests</div>
-            <div class="result-bottom">
-              <div>
-                <div class="result-price">${formatPrice(row.price_from)}</div>
-                <div class="result-unit">${copy[unitKey(row.price_unit)] || ''}</div>
-              </div>
-              <button type="button" class="result-action" data-slug="${row.slug}">${copy.pick}</button>
-            </div>
-          </div>
-        `;
+        card.setAttribute('aria-label', row.title);
 
         card.addEventListener('mouseenter', () => setActiveResult(row.id));
         card.addEventListener('click', () => {
-          setActiveResult(row.id);
-          const markerPair = searchState.markers.find(x => x.rowId === row.id);
-          if (markerPair && searchState.map) {
-            searchState.map.panTo(markerPair.marker.getLatLng(), { animate: true });
-            markerPair.marker.openPopup();
-          }
+          focusResultOnMap(row.id);
         });
         card.addEventListener('keydown', e => {
+          if (e.target !== card) return;
           if (e.key !== 'Enter' && e.key !== ' ') return;
           e.preventDefault();
-          setActiveResult(row.id);
-          const markerPair = searchState.markers.find(x => x.rowId === row.id);
-          if (markerPair && searchState.map) {
-            searchState.map.panTo(markerPair.marker.getLatLng(), { animate: true });
-            markerPair.marker.openPopup();
-          }
+          focusResultOnMap(row.id);
         });
-
-        const actionBtn = card.querySelector('.result-action');
-        if (actionBtn) {
-          actionBtn.addEventListener('click', e => {
-            e.stopPropagation();
-            setRequestedProduct(row.slug);
-            location.hash = '#booking';
-          });
-        }
 
         searchResults.appendChild(card);
 
-        if (searchState.map && Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) {
-          const marker = L.marker([row.latitude, row.longitude], {
-            icon: L.divIcon({ className: '', html: '<div class="map-pin"></div>', iconSize: [16, 16], iconAnchor: [8, 8] })
+        if (searchState.map && row.latitude !== null && row.longitude !== null && Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) {
+          const marker = L.circleMarker([row.latitude, row.longitude], {
+            radius: 16, color: '#C9A96E', weight: 1, fillColor: '#C9A96E', fillOpacity: .2
           }).addTo(searchState.map);
-          marker.bindPopup(`<div class="map-popup"><strong>${row.title}</strong><br>${row.zone || ''}</div>`);
+          const popup = document.createElement('div');
+          popup.className = 'map-popup';
+          popup.textContent = `${row.title} · ${listingText(row).location}`;
+          marker.bindPopup(popup, { autoPan: false });
           marker.on('click', () => setActiveResult(row.id));
           searchState.markers.push({ marker, rowId: row.id });
           bounds.push([row.latitude, row.longitude]);
         }
       });
 
-      if (searchState.map && bounds.length) {
-        searchState.map.fitBounds(bounds, { padding: [42, 42], maxZoom: 13 });
+      if (searchState.map && bounds.length && !searchState.hasFitted) {
+        searchState.hasFitted = true;
+        searchState.programmaticMove = true;
+        try {
+          searchState.map.fitBounds(bounds, { padding: [42, 42], maxZoom: 11, animate: false });
+        } finally {
+          searchState.programmaticMove = false;
+        }
       }
     }
 
@@ -3984,14 +3943,18 @@
         }
       }
 
+      const requestId = (searchState.requestId || 0) + 1;
+      searchState.requestId = requestId;
       try {
         const res = await fetch(`/api/search?${params.toString()}`);
         if (!res.ok) throw new Error('search failed');
         const json = await res.json();
+        if (requestId !== searchState.requestId) return;
         const rows = Array.isArray(json.data) ? json.data : [];
         renderResults(rows);
         renderSummary(rows.length, hasFilters);
       } catch (_) {
+        if (requestId !== searchState.requestId) return;
         renderResults([]);
         renderSummary(0, hasFilters);
       }
@@ -4006,20 +3969,17 @@
     }
 
     function initSearchExperience() {
-      if (!searchForm || typeof L === 'undefined') return;
-
-      const now = new Date();
-      const inDate = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-      const outDate = new Date(now.getTime() + 4 * 24 * 60 * 60 * 1000);
-      const toISO = d => d.toISOString().slice(0, 10);
-      if (searchCheckIn && !searchCheckIn.value) searchCheckIn.value = toISO(inDate);
-      if (searchCheckOut && !searchCheckOut.value) searchCheckOut.value = toISO(outDate);
-
-      searchState.map = L.map('searchMap', { zoomControl: true, scrollWheelZoom: true }).setView([38.9067, 1.4206], 10);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(searchState.map);
+      if (!searchForm) return;
+      if (typeof L !== 'undefined') {
+        searchState.map = L.map('searchMap', { zoomControl: true, scrollWheelZoom: true, maxZoom: 14 }).setView([38.96, 1.42], 10);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(searchState.map);
+        searchState.map.on('moveend', () => {
+          if (!searchState.programmaticMove) runSearch(true);
+        });
+      }
 
       searchActivity.addEventListener('change', () => {
         updateSearchControls();
@@ -4036,16 +3996,14 @@
         runSearch(true);
       });
 
-      searchState.map.on('moveend', () => {
-        runSearch(true);
-      });
-
       updateSearchControls();
       applySearchLang(document.documentElement.lang || 'en');
       runSearch(false);
     }
 
     applyCarLang(document.documentElement.lang || 'en');
+    applyLang(document.documentElement.lang || 'en');
+    loadCollections();
     initSearchExperience();
 
     if (bookingForm) {

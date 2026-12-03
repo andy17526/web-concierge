@@ -1,0 +1,7 @@
+PDFs/
+scripts/
+tests/
+node_modules/
+.agent/
+.agents/
+PROTOCOLO_*.md

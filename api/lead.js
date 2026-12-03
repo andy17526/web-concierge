@@ -1,3 +1,5 @@
+const { publicCatalog } = require('../lib/catalog');
+
 const DEFAULT_PRODUCT_BY_SERVICE = {
   'luxury-villa': 'villa1',
   'private-yacht': 'yacht1',
@@ -126,6 +128,10 @@ module.exports = async (req, res) => {
   }
 
   const selectedServices = toArray(services);
+  const requestedCatalogItem = publicCatalog().find(row => row.slug === requestedProduct);
+  const catalogNote = requestedCatalogItem
+    ? `Catalog request: ${requestedCatalogItem.title} (${requestedCatalogItem.slug}). Supplier assignment pending.`
+    : null;
 
   let lead = null;
   let product = null;
@@ -167,7 +173,7 @@ module.exports = async (req, res) => {
         provider_id: providerId,
         service_code: serviceCode,
         status: 'new',
-        notes: null
+        notes: catalogNote
       }))
       : [{
         lead_id: lead.id,
@@ -175,7 +181,7 @@ module.exports = async (req, res) => {
         provider_id: providerId,
         service_code: null,
         status: 'new',
-        notes: null
+        notes: catalogNote
       }];
 
     await supabaseRequest('lead_interests', {
@@ -217,7 +223,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       ok: true,
       leadId: lead ? lead.id : null,
-      productSlug: product ? product.slug : null,
+      productSlug: product ? product.slug : requestedCatalogItem ? requestedCatalogItem.slug : null,
       providerId,
       emailId: emailResponse.id,
       dbStored: !dbError,

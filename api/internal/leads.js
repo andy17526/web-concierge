@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
 
   try {
     const rows = await supabaseRequest(
-      `lead_interests?select=id,status,service_code,notes,created_at,leads(id,full_name,email,phone,country,created_at),products(id,slug,name,category),providers(id,name,email)&order=created_at.desc&limit=${limit}`
+      `lead_interests?select=id,status,service_code,notes,created_at,leads(id,full_name,email,phone,country,requested_product_slug,requested_listing_slug,created_at),products(id,slug,name,category),providers(id,name,email)&order=created_at.desc&limit=${limit}`
     );
     return res.status(200).json({ ok: true, count: rows.length, data: rows });
   } catch (error) {

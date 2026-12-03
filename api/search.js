@@ -1,3 +1,5 @@
+const { publicCatalog } = require('../lib/catalog');
+
 async function supabaseRequest(path) {
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -116,6 +118,30 @@ module.exports = async (req, res) => {
     west
   } = req.query;
 
+  const brochureRows = publicCatalog().filter(row => {
+    if (activity !== 'all' && row.category !== activity) return false;
+    if (guests && row.max_guests !== null && row.max_guests < Number(guests)) return false;
+    if (row.latitude === null || row.longitude === null) return true;
+    if (north !== undefined && row.latitude > Number(north)) return false;
+    if (south !== undefined && row.latitude < Number(south)) return false;
+    if (east !== undefined && row.longitude > Number(east)) return false;
+    if (west !== undefined && row.longitude < Number(west)) return false;
+    return true;
+  });
+  const respond = (rows, source) => {
+    const services = rows
+      .filter(row => row.category !== 'villa' && row.category !== 'yacht')
+      .map(row => {
+        const { price_from, price_unit, ...publicRow } = row;
+        return publicRow;
+      });
+    const data = [...brochureRows, ...services];
+    return res.status(200).json({ ok: true, count: data.length, data, source, availability: 'on_request' });
+  };
+
+  // Brochure dates/capacities are not a live availability feed.
+  if (activity === 'villa' || activity === 'yacht') return respond([], 'brochure-catalog');
+
   try {
     let availabilityFilter = '';
     if (checkIn && checkOut) {
@@ -124,7 +150,7 @@ module.exports = async (req, res) => {
       );
       const ids = [...new Set(availabilityRows.map(row => row.listing_id).filter(Boolean))];
       if (!ids.length) {
-        return res.status(200).json({ ok: true, count: 0, data: [] });
+        return respond([], 'brochure-catalog');
       }
       availabilityFilter = `&id=in.(${ids.join(',')})`;
     }
@@ -164,11 +190,11 @@ module.exports = async (req, res) => {
         west: Number(west)
       });
       if (fallbackServiceRows.length) {
-        return res.status(200).json({ ok: true, count: fallbackServiceRows.length, data: fallbackServiceRows, source: 'service-fallback' });
+        return respond(fallbackServiceRows, 'service-fallback');
       }
     }
 
-    return res.status(200).json({ ok: true, count: filtered.length, data: filtered });
+    return respond(filtered, 'catalog-and-database');
   } catch (error) {
     if (String(error.message).includes("Could not find the table 'public.listings'")) {
       const fallback = filterFallbackRows(FALLBACK_LISTINGS, {
@@ -182,8 +208,9 @@ module.exports = async (req, res) => {
         east: Number(east),
         west: Number(west)
       });
-      return res.status(200).json({ ok: true, count: fallback.length, data: fallback, source: 'fallback' });
+      return respond(fallback, 'fallback');
     }
+    if (activity === 'all' && brochureRows.length) return respond([], 'brochure-catalog');
     return res.status(500).json({ error: 'Search failed', details: error.message });
   }
 };

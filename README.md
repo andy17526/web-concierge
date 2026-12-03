@@ -37,6 +37,28 @@ Busqueda avanzada (home):
 - Filtros soportados: `checkIn`, `checkOut`, `activity`, `conciergeMode`, `conciergeService`, `carClass`, `guests`, `north`, `south`, `east`, `west`
 - Actividades: villas, yates, water sports, concierge (paquete + individual), car rental (standard, premium, luxury)
 
+## Catalogo de villas y barcos de los PDFs
+- Datos revisados: `lib/catalog.js` (11 villas y 6 barcos). `GET /api/catalog` devuelve solo los campos publicos.
+- Las colecciones de la home y `/api/search` usan este catalogo para villas y barcos en lugar de las antiguas fichas de ejemplo. Los demas servicios conservan su fuente de Supabase.
+- Esta primera incorporacion es local y versionada: no modifica Supabase ni crea proveedores. Las fichas de `/ops` no editan este catalogo; su sincronizacion con el panel queda pendiente.
+- No se anuncian importes: ni fichas, ni resultados, ni campos de precio en las respuestas publicas del catalogo/buscador. Las tarifas internas de operaciones se conservan.
+- Los puntos son centros aproximados de zonas, no coordenadas privadas. Alen: Sant Rafel; Amazonico: Sant Jordi (confirmados por el propietario).
+- Can Goi no tiene una zona suficientemente concreta; varios barcos no tienen puerto base confirmado. Esas fichas se muestran sin marcador hasta confirmarlas.
+- No se deduce capacidad a partir del numero de habitaciones. Los datos no confirmados se muestran como consulta.
+- Los PDFs no son un calendario: las fechas solicitadas NO acreditan disponibilidad de villas/barcos. Se confirma personalmente. Capacidades desconocidas permanecen en resultados aunque se seleccione un numero de huespedes, indicando que deben consultarse.
+- Los slugs elegidos se envian mediante el formulario existente y se guardan en la solicitud y las notas del interes. El endpoint interno autenticado incluye estos slugs; no se asigna un proveedor inventado.
+- Los originales de `PDFs/` no se publican (`.vercelignore`): pueden contener tarifas, mapas privados o contactos de terceros. Solo se publican fotografias seleccionadas en `assets/catalog/`.
+- El video MOV queda como material fuente privado, pendiente de conversion, revision y una futura integracion web.
+
+Regenerar fotografias (Node con las dependencias actuales; optimizacion en Windows):
+1. `node scripts/extract-catalog-images.js`
+2. `pwsh -File scripts/optimize-catalog-images.ps1`
+3. Revisar visualmente todas las fotografias antes de publicar: algunas portadas contienen composiciones o nombres inconsistentes.
+
+Pruebas locales, sin escrituras de datos ni servicios externos:
+- `node --test tests/catalog.test.js`
+- `tests/browser-smoke.js` comprueba la home en Edge con Playwright instalado aparte. Usar `PLAYWRIGHT_PATH` para indicar su modulo y `SMOKE_OUTPUT` para guardar capturas opcionales. No requiere dependencias adicionales de produccion.
+
 ## Portal operativo seguro
 - URL interna: `/ops` (rewrite a `ops.html`).
 - Endpoints auth: `POST /api/ops/auth/login`, `GET /api/ops/auth/me`, `POST /api/ops/auth/logout`.
