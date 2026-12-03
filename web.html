@@ -3777,7 +3777,7 @@
 
     async function loadCollections() {
       try {
-        const response = await fetch('/api/catalog');
+        const response = await fetch('/api/search?catalog=all');
         if (!response.ok) throw new Error('Catalog unavailable');
         const json = await response.json();
         if (!Array.isArray(json.data)) throw new Error('Invalid catalog');

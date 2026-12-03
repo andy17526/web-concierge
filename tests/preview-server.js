@@ -8,7 +8,6 @@ function startServer() {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const routes = {
-      '/api/catalog': '../api/catalog',
       '/api/search': '../api/search',
       '/api/lead': '../api/lead'
     };

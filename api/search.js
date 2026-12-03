@@ -104,6 +104,13 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Share the existing function so the deployment stays within Hobby's
+  // twelve-function limit. This mode never queries availability or the DB.
+  if (req.query.catalog === 'all') {
+    const data = publicCatalog();
+    return res.status(200).json({ ok: true, count: data.length, data });
+  }
+
   const {
     checkIn,
     checkOut,

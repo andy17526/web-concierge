@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { publicCatalog } = require('../lib/catalog');
 const search = require('../api/search');
-const catalogHandler = require('../api/catalog');
 
 async function invoke(handler, query = {}, method = 'GET', extra = {}) {
   const result = {};
@@ -45,11 +44,11 @@ test('confirmed areas, shared area centres and pending positions are explicit', 
 });
 
 test('catalog API does not expose prices or source PDFs', async () => {
-  const { status, body } = await invoke(catalogHandler);
+  const { status, body } = await invoke(search, { catalog: 'all' });
   assert.equal(status, 200);
   assert.equal(body.count, 17);
   assert.doesNotMatch(JSON.stringify(body), /price|sourceFile|\.pdf|€|supplier/i);
-  assert.equal((await invoke(catalogHandler, {}, 'POST')).status, 405);
+  assert.equal((await invoke(search, { catalog: 'all' }, 'POST')).status, 405);
 });
 
 test('villa and yacht searches do not require a database or claim live availability', async () => {

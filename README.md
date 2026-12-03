@@ -38,7 +38,8 @@ Busqueda avanzada (home):
 - Actividades: villas, yates, water sports, concierge (paquete + individual), car rental (standard, premium, luxury)
 
 ## Catalogo de villas y barcos de los PDFs
-- Datos revisados: `lib/catalog.js` (11 villas y 6 barcos). `GET /api/catalog` devuelve solo los campos publicos.
+- Datos revisados: `lib/catalog.js` (11 villas y 6 barcos). `GET /api/search?catalog=all` devuelve solo los campos publicos sin consultar Supabase.
+- El catalogo reutiliza la funcion del buscador para mantener el despliegue dentro del limite de 12 funciones del plan Hobby de Vercel.
 - Las colecciones de la home y `/api/search` usan este catalogo para villas y barcos en lugar de las antiguas fichas de ejemplo. Los demas servicios conservan su fuente de Supabase.
 - Esta primera incorporacion es local y versionada: no modifica Supabase ni crea proveedores. Las fichas de `/ops` no editan este catalogo; su sincronizacion con el panel queda pendiente.
 - No se anuncian importes: ni fichas, ni resultados, ni campos de precio en las respuestas publicas del catalogo/buscador. Las tarifas internas de operaciones se conservan.
